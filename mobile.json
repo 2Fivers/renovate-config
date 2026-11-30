@@ -25,7 +25,7 @@
       "groupName": "expo"
     },
     {
-      "description": "The cadence and automerge for the group above, on patches only: anything else in the family is disabled below, waits on the dashboard as a major, or is lifted out by the expo-doctor rule that follows. A group merges itself only when EVERY update in it may (Renovate's generateBranchConfig: `automerge = upgrades.every(u => u.automerge)`), so a minor that still lands here -- an @babel/core 7.x minor, which the SDK's ^7.29.0 accepts -- holds the patches with it until a human merges the pull request. EVERY NIGHT, not on Mondays with tooling, because the default preset's lock file maintenance moves the app's transitive expo-* packages every night: when Expo ships a patch in which a sibling module (expo-asset) requires a newer version of a module the app pins exactly (expo-constants), the lock file branch installs both versions and check-mobile fails on the duplicate until this group has moved the pin. pnpm's age limit is one day and Renovate's two, so the lock file is always a night ahead; on a weekly cadence it stayed red until the next Monday, and with it every transitive fix in the repository (homelab-docs ADR 0124). updateNotScheduled true and prPriority -1 for the same reason as the default preset's tooling rule: rebased when main moves, and sorted after the lock file branch, which a red check skips anyway.",
+      "description": "The cadence and automerge for the group above, on patches only: anything else in the family is disabled below, waits on the dashboard as a major, or is lifted out by the expo-doctor rule that follows. A group merges itself only when EVERY update in it may (Renovate's generateBranchConfig: `automerge = upgrades.every(u => u.automerge)`), so a minor that still lands here -- an @babel/core 7.x minor, which the SDK's ^7.29.0 accepts -- holds the patches with it until a human merges the pull request. EVERY NIGHT, not on Mondays with tooling, because the default preset's lock file maintenance moves the app's transitive expo-* packages every night: when Expo ships a patch in which a sibling module (expo-asset) requires a newer version of a module the app pins exactly (expo-constants), the lock file branch installs both versions and check-mobile fails on the duplicate until this group has moved the pin. pnpm's age limit is one day and Renovate's two, so the lock file is always a night ahead; on a weekly cadence it stayed red until the next Monday, and with it every transitive fix in the repository (homelab-docs ADR 0124). The schedule is 00:00-07:00 with updateNotScheduled false, and prPriority is -1, for the same reasons as the default preset's tooling rule. The night's first run rebases the group and a later one merges it, so a daytime push no longer rebases it. It sorts after the lock file branch, which a red check skips anyway. Until 2026-11-30 the group was rebased on every push (homelab-docs ADR 0107, correction 2026-11-30). The cost lands here: on a night with one Mend run the pin does not move, and the lock file stays red one more night.",
       "matchPackageNames": [
         "expo",
         "expo-*",
@@ -39,18 +39,18 @@
         "@types/react-dom"
       ],
       "matchUpdateTypes": ["patch"],
-      "schedule": ["* 2-5 * * *"],
-      "updateNotScheduled": true,
+      "schedule": ["* 0-6 * * *"],
+      "updateNotScheduled": false,
       "prPriority": -1,
       "automerge": true
     },
     {
-      "description": "expo-doctor is a checker, not part of the SDK: it versions on its own (1.x, not 57.x), runs only in check-mobile and never ships, which is the default preset's definition of tooling. It matched expo-* above and so joined the expo group with every minor, and the patch-only automerge does not cover a minor -- one expo-doctor minor inside 'Update expo' would keep the whole group from merging itself. Here it joins the weekly, automerged tooling group instead, with that rule's updateNotScheduled and prPriority as well: a group's branch takes them from its first update, and that can be this one. Its major stays disabled by the SDK rule below.",
+      "description": "expo-doctor is a checker, not part of the SDK: it versions on its own (1.x, not 57.x), runs only in check-mobile and never ships, which is the default preset's definition of tooling. It matched expo-* above and so joined the expo group with every minor, and the patch-only automerge does not cover a minor -- one expo-doctor minor inside 'Update expo' would keep the whole group from merging itself. Here it joins the nightly, automerged tooling group instead, with that rule's schedule, updateNotScheduled and prPriority as well: a group's branch takes them from its first update, and that can be this one. Its major stays disabled by the SDK rule below.",
       "matchPackageNames": ["expo-doctor"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "tooling",
-      "schedule": ["* 2-5 * * 1"],
-      "updateNotScheduled": true,
+      "schedule": ["* 0-6 * * *"],
+      "updateNotScheduled": false,
       "prPriority": -1,
       "automerge": true
     },
