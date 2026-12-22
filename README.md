@@ -40,8 +40,8 @@ names it:
   request below is the one exception: it is rebased whenever `main` moves and merges in a later
   night. The `tooling` and `expo` groups are scheduled 00:00-07:00 every night instead, so the
   night's first run rebases them and a later one merges them; a push in the daytime starts no
-  run on their branches. One merges per project and run: security fixes first, then the lock
-  file, then the groups.
+  run on their branches. One merges per project and run: security fixes first, then the
+  groups, then the lock file.
 - **Security fixes** arrive outside the schedule, labelled `security`, once the fixed version
   is two days old -- the same wait as every other update -- and merge themselves once every
   check is green, in the night window like every other automerge. A fix that is wanted before
